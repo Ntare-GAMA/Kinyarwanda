@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses - Kinyarwanda Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f1f1f;
+            background: #f8f9fa;
+        }
+        
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0056D2 0%, #00A1DE 50%, #20D077 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: #1f1f1f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #0056D2;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0056D2, #00A1DE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #0056D2 0%, #00A1DE 100%);
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Progress Dashboard */
+        .progress-dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-header h2 {
+            font-size: 1.5rem;
+            color: #1f1f1f;
+        }
+        
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0056D2;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-bar-container {
+            margin-top: 1.5rem;
+        }
+        
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0056D2, #20D077);
+            border-radius: 6px;
+            transition: width 0.3s;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            margin-bottom: -2px;
+        }
+        
+        .tab:hover {
+            color: #0056D2;
+        }
+        
+        .tab.active {
+            color: #0056D2;
+            border-bottom-color: #0056D2;
+        }
+        
+        /* Level Section */
+        .level-section {
+            margin-bottom: 3rem;
+        }
+        
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .level-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .level-badge.beginner {
+            background: #20D077;
+            color: white;
+        }
+        
+        .level-badge.intermediate {
+            background: #FDB913;
+            color: white;
+        }
+        
+        .level-badge.advanced {
+            background: #E8368F;
+            color: white;
+        }
+        
+        .level-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            flex: 1;
+        }
+        
+        .premium-tag {
+            background: linear-gradient(135deg, #FDB913, #FF6B35);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        
+        /* Lessons Grid */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            border-color: #0056D2;
+        }
+        
+        .lesson-card.locked {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .lesson-card.locked:hover {
+            transform: none;
+            border-color: transparent;
+        }
+        
+        .lesson-card.completed::after {
+            content: '‚úì';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            background: #20D077;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .lesson-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .lesson-number {
+            font-size: 0.85rem;
+            color: #0056D2;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .lesson-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: #1f1f1f;
+        }
+        
+        .lesson-body {
+            padding: 1.5rem;
+        }
+        
+        .lesson-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .lesson-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .lesson-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .lesson-progress {
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-progress-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-progress-fill {
+            height: 100%;
+            background: #20D077;
+            border-radius: 3px;
+        }
+        
+        .lesson-progress-text {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .lesson-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #0056D2;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background: #003d99;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #1f1f1f;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .btn-locked {
+            background: #e9ecef;
+            color: #999;
+            cursor: not-allowed;
+            flex: 1;
+        }
+        
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, #0056D2 0%, #00A1DE 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .cta-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .btn-white {
+            background: white;
+            color: #0056D2;
+        }
+        
+        .btn-white:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1f1f1f;
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Ì∑∑Ì∑º Kinyarwanda</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lessons.html" class="active">My Courses</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#community">Community</a></li>
+            </ul>
+            <div class="user-menu">
+                <div class="user-avatar">JD</div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <div class="header-content">
+            <h1>My Learning Path</h1>
+            <p>Continue your journey to Kinyarwanda fluency</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="progress-dashboard">
+            <div class="progress-header">
+                <h2>Your Progress Overview</h2>
+            </div>
+            
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <span class="stat-number">15%</span>
+                    <span class="stat-label">Overall Completion</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3/20</span>
+                    <span class="stat-label">Free Lessons Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">8.5</span>
+                    <span class="stat-label">Hours Learned</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Day Streak Ì¥•</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-label">
+                    <span>Course Progress</span>
+                    <span>15%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 15%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active">All Courses</button>
+            <button class="tab">In Progress</button>
+            <button class="tab">Completed</button>
+            <button class="tab">Saved</button>
+        </div>
+
+        <!-- BEGINNER LEVEL -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge beginner">Beginner</span>
+                <h2 class="level-title">Level 1: Foundation</h2>
+                <span style="color: #666; font-size: 0.95rem;">10 of 10 lessons</span>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card completed">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 1</div>
+                        <h3 class="lesson-title">The Kinyarwanda Alphabet</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Master the 24 letters of the Kinyarwanda alphabet and their pronunciation with native audio.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 15 min</span>
+                            <span>Ì≥ö 5 topics</span>
+                            <span>‚≠ê 4.9 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Completed ‚úì</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-secondary">Review</button>
+                            <button class="btn btn-primary">Certificate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card completed">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 2</div>
+                        <h3 class="lesson-title">Basic Greetings</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Learn essential greetings: Muraho, Amakuru, and appropriate responses for different situations.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 20 min</span>
+                            <span>Ì≥ö 6 topics</span>
+                            <span>‚≠ê 4.8 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Completed ‚úì</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-secondary">Review</button>
+                            <button class="btn btn-primary">Certificate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card completed">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 3</div>
+                        <h3 class="lesson-title">Personal Pronouns</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Master Kinyarwanda pronouns: Njyewe (I), Wowe (you), We (he/she), and plural forms.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 18 min</span>
+                            <span>Ì≥ö 4 topics</span>
+                            <span>‚≠ê 4.9 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 100%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Completed ‚úì</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-secondary">Review</button>
+                            <button class="btn btn-primary">Certificate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 4</div>
+                        <h3 class="lesson-title">Numbers 1-100</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Count from rimwe (1) to ijana (100) with interactive practice exercises and audio.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 25 min</span>
+                            <span>Ì≥ö 8 topics</span>
+                            <span>‚≠ê 4.8 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Not started</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-primary" onclick="location.href='lesson-detail.html'">Start Lesson</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 5</div>
+                        <h3 class="lesson-title">Introducing Yourself</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Learn to introduce yourself: Nitwa... (My name is...), Ntuye i... (I live in...).</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 20 min</span>
+                            <span>Ì≥ö 5 topics</span>
+                            <span>‚≠ê 4.9 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Not started</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-primary">Start Lesson</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 6</div>
+                        <h3 class="lesson-title">Family Members</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Vocabulary for family: data (father), mama (mother), umwana (child), and extended family.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 22 min</span>
+                            <span>Ì≥ö 7 topics</span>
+                            <span>‚≠ê 4.8 rating</span>
+                        </div>
+                        <div class="lesson-progress">
+                            <div class="lesson-progress-bar">
+                                <div class="lesson-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <div class="lesson-progress-text">Not started</div>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-primary">Start Lesson</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERMEDIATE LEVEL -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge intermediate">Intermediate</span>
+                <h2 class="level-title">Level 2: Building Skills</h2>
+                <span class="premium-tag">‚≠ê PREMIUM</span>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card locked">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 11</div>
+                        <h3 class="lesson-title">Past Tense - Igihe Cyashize</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Master past tense conjugation using the -ra- prefix and practice with real examples.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 35 min</span>
+                            <span>Ì≥ö 10 topics</span>
+                            <span>‚≠ê 4.9 rating</span>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-locked">Ì¥í Upgrade to Premium</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 12</div>
+                        <h3 class="lesson-title">Future Tense - Igihe Kizaza</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Express future actions using -za- and -zoba- patterns with comprehensive practice.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 35 min</span>
+                            <span>Ì≥ö 9 topics</span>
+                            <span>‚≠ê 4.8 rating</span>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-locked">Ì¥í Upgrade to Premium</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-header">
+                        <div class="lesson-number">Lesson 13</div>
+                        <h3 class="lesson-title">Noun Classes 2-5</h3>
+                    </div>
+                    <div class="lesson-body">
+                        <p class="lesson-description">Deep dive into iki-/ibi-, in-/in-, uru-/in- noun class patterns and agreement rules.</p>
+                        <div class="lesson-meta">
+                            <span>‚è±Ô∏è 40 min</span>
+                            <span>Ì≥ö 12 topics</span>
+                            <span>‚≠ê 4.9 rating</span>
+                        </div>
+                        <div class="lesson-actions">
+                            <button class="btn btn-locked">Ì¥í Upgrade to Premium</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-banner">
+            <h2>Ì∫Ä Unlock All 120+ Lessons with Premium</h2>
+            <p>Get access to intermediate and advanced courses, downloadable resources, certificates, and priority support for just $5/month</p>
+            <button class="btn btn-large btn-white">Upgrade to Premium Now</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Kinyarwanda Learning Platform. Made with ‚ù§Ô∏è in Kigali, Rwanda</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Prevent locked lessons from opening
+        document.querySelectorAll('.lesson-card.locked').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.stopPropagation();
+                alert('This lesson is part of our Premium course. Upgrade to access all content!');
+            });
+        });
+    </script>
+</body>
+</html>

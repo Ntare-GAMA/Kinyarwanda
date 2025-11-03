@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: The Kinyarwanda Alphabet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00A1DE 0%, #20D077 100%);
+            color: white;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .lesson-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-back {
+            background: #f1f3f5;
+            color: #333;
+        }
+        
+        .btn-next {
+            background: #00A1DE;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        h1 {
+            color: #00A1DE;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-meta {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: #00A1DE;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #00A1DE;
+        }
+        
+        .vowel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .letter-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .letter-card:hover {
+            background: #e9f7fd;
+            border-color: #00A1DE;
+            transform: translateY(-5px);
+        }
+        
+        .letter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00A1DE;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pronunciation {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .example {
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .audio-btn {
+            background: #20D077;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .audio-btn:hover {
+            background: #1ab866;
+            transform: scale(1.05);
+        }
+        
+        .consonant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #FDB913;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+        
+        .practice-section {
+            background: #e9f7fd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .quiz-option {
+            padding: 1rem;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: #e9f7fd;
+            border-color: #00A1DE;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Ì∑∑Ì∑º Iga Ikinyarwanda</div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="lesson-header">
+            <div class="lesson-nav">
+                <a href="lessons.html" class="btn btn-back">‚Üê Back to Lessons</a>
+                <a href="lesson.html?id=2" class="btn btn-next">Next Lesson ‚Üí</a>
+            </div>
+            <h1>Lesson 1: The Kinyarwanda Alphabet</h1>
+            <div class="lesson-meta">‚è±Ô∏è 15 minutes | ÌæØ Beginner</div>
+        </div>
+
+        <div class="content-section">
+            <h2>Ì≥ö Introduction</h2>
+            <p>Welcome to your first lesson in Kinyarwanda! The Kinyarwanda alphabet uses the Latin script with <strong>24 letters</strong>. Unlike English, it does not include the letters <strong>Q</strong> and <strong>X</strong>.</p>
+            <p style="margin-top: 1rem;">Kinyarwanda is a <strong>tonal language</strong>, which means that the pitch or tone of your voice can change the meaning of words. Don't worry ‚Äì with practice, you'll develop an ear for the tones!</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Ì¥§ The Vowels - Indagi</h2>
+            <p>Kinyarwanda has 5 vowels. Each vowel has a consistent pronunciation:</p>
+            
+            <div class="vowel-grid">
+                <div class="letter-card" onclick="playSound('a')">
+                    <div class="letter">A a</div>
+                    <div class="pronunciation">Like "a" in "father"</div>
+                    <div class="example">amazi (water)</div>
+                    <button class="audio-btn">Ì¥ä Listen</button>
+                </div>
+                
+                <div class="letter-card" onclick="playSound('e')">
+                    <div class="letter">E e</div>
+                    <div class="pronunciation">Like "e" in "bed"</div>
+                    <div class="example">ese (really?)</div>
+                    <button class="audio-btn">Ì¥ä Listen</button>
+                </div>
+                
+                <div class="letter-card" onclick="playSound('i')">
+                    <div class="letter">I i</div>
+                    <div class="pronunciation">Like "ee" in "see"</div>
+                    <div class="example">iki (what)</div>
+                    <button class="audio-btn">Ì¥ä Listen</button>
+                </div>
+                
+                <div class="letter-card" onclick="playSound('o')">
+                    <div class="letter">O o</div>
+                    <div class="pronunciation">Like "o" in "go"</div>
+                    <div class="example">oko (that)</div>
+                    <button class="audio-btn">Ì¥ä Listen</button>
+                </div>
+                
+                <div class="letter-card" onclick="playSound('u')">
+                    <div class="letter">U u</div>
+                    <div class="pronunciation">Like "oo" in "food"</div>
+                    <div class="example">ubu (now)</div>
+                    <button class="audio-btn">Ì¥ä Listen</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Ì¥† The Consonants - Injyana</h2>
+            <p>Most consonants in Kinyarwanda are pronounced similarly to English. Here are some important notes:</p>
+            
+            <div class="consonant-grid">
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">B</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Very soft</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">C</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Like "ch"</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">D</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">F</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">G</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Always hard "g"</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">H</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">J</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Like "j" in "jump"</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">K</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">M</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">N</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">P</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">R</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Slightly rolled</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">S</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">T</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">V</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">W</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">Y</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+                <div class="letter-card">
+                    <div class="letter" style="font-size: 2rem;">Z</div>
+                    <div class="pronunciation" style="font-size: 0.9rem;">Same as English</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>‚ö†Ô∏è Special Note</h3>
+                <p><strong>Important:</strong> The letter <strong>C</strong> in Kinyarwanda is always pronounced like "ch" in English. For example: <strong>icyayi</strong> (tea) is pronounced "i-cha-yi".</p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>ÌæØ Key Points to Remember</h2>
+            <ul style="list-style-position: inside; padding-left: 1rem;">
+                <li style="margin-bottom: 0.5rem;">Kinyarwanda uses 24 letters (no Q or X)</li>
+                <li style="margin-bottom: 0.5rem;">Vowels are always pronounced consistently</li>
+                <li style="margin-bottom: 0.5rem;">Kinyarwanda does not tolerate two vowels together ‚Äì one will change or drop</li>
+                <li style="margin-bottom: 0.5rem;">Example: <strong>umu + ana</strong> becomes <strong>umwana</strong> (child)</li>
+                <li style="margin-bottom: 0.5rem;">Pay attention to tone ‚Äì it matters!</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>‚úçÔ∏è Practice Exercise</h2>
+            <div class="practice-section">
+                <p><strong>Try pronouncing these common Kinyarwanda words:</strong></p>
+                
+                <div style="margin-top: 1rem;">
+                    <div class="quiz-question">
+                        <p><strong>1. Muraho</strong> (Hello)</p>
+                        <p style="color: #666; font-size: 0.9rem;">Pronunciation: moo-rah-ho</p>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>2. Amakuru</strong> (How are you? / News)</p>
+                        <p style="color: #666; font-size: 0.9rem;">Pronunciation: ah-mah-koo-roo</p>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>3. Murakoze</strong> (Thank you)</p>
+                        <p style="color: #666; font-size: 0.9rem;">Pronunciation: moo-rah-ko-zeh</p>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p><strong>4. Ikinyarwanda</strong> (Kinyarwanda language)</p>
+                        <p style="color: #666; font-size: 0.9rem;">Pronunciation: ee-chee-nya-rwan-dah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Ìæì Quiz: Test Your Knowledge</h2>
+            
+            <div class="quiz-question">
+                <p><strong>Question 1:</strong> How many letters are in the Kinyarwanda alphabet?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">A) 26 letters</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">B) 24 letters</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">C) 22 letters</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">D) 28 letters</div>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Question 2:</strong> How is the letter "C" pronounced in Kinyarwanda?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">A) Like "k"</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">B) Like "ch"</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">C) Like "s"</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">D) Silent</div>
+                </div>
+            </div>
+
+            <div class="quiz-question">
+                <p><strong>Question 3:</strong> Which letters are NOT in the Kinyarwanda alphabet?</p>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">A) W and Y</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">B) Q and X</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">C) V and Z</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">D) H and J</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson-header" style="margin-top: 2rem;">
+            <div class="lesson-nav">
+                <a href="lessons.html" class="btn btn-back">‚Üê Back to Lessons</a>
+                <a href="lesson.html?id=2" class="btn btn-next">Next: Basic Greetings ‚Üí</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function playSound(vowel) {
+            alert(`Audio for "${vowel}" would play here. In the full version, this will have native speaker recordings.`);
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.children;
+            for (let option of options) {
+                option.style.pointerEvents = 'none';
+            }
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                element.innerHTML += ' ‚úì Correct!';
+            } else {
+                element.classList.add('incorrect');
+                element.innerHTML += ' ‚úó Try again';
+            }
+        }
+    </script>
+</body>
+</html>

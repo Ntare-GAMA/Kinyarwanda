@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iga Ikinyarwanda - Learn Kinyarwanda Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00A1DE 0%, #20D077 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #00A1DE;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #00A1DE 0%, #20D077 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-white {
+            background: white;
+            color: #00A1DE;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00A1DE;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #00A1DE;
+        }
+        
+        .levels {
+            background: #f8f9fa;
+            padding: 4rem 2rem;
+        }
+        
+        .levels-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .levels h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00A1DE;
+        }
+        
+        .level-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .level-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .beginner {
+            background: #20D077;
+            color: white;
+        }
+        
+        .intermediate {
+            background: #FDB913;
+            color: white;
+        }
+        
+        .advanced {
+            background: #E8368F;
+            color: white;
+        }
+        
+        .level-card h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .level-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .level-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .level-card li::before {
+            content: "‚úì";
+            position: absolute;
+            left: 0;
+            color: #20D077;
+            font-weight: bold;
+        }
+        
+        .pricing {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .pricing h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00A1DE;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border: 3px solid #00A1DE;
+            transform: scale(1.05);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00A1DE;
+            margin: 1rem 0;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Ì∑∑Ì∑º Iga Ikinyarwanda</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lessons.html">Lessons</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="login.html" class="btn-primary">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Learn Kinyarwanda Online</h1>
+        <p>Master Rwanda's beautiful language with structured lessons, native audio, and interactive exercises</p>
+        <div class="cta-buttons">
+            <a href="lessons.html" class="btn-large btn-white">Start Learning Free</a>
+            <a href="#pricing" class="btn-large btn-outline">View Premium</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose Iga Ikinyarwanda?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">Ìæß</div>
+                <h3>Native Audio</h3>
+                <p>Learn authentic pronunciation from native Kinyarwanda speakers with clear audio recordings</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">Ì≥ö</div>
+                <h3>Structured Curriculum</h3>
+                <p>Follow a proven learning path from alphabet to advanced grammar and cultural expressions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">‚úçÔ∏è</div>
+                <h3>Interactive Exercises</h3>
+                <p>Practice with quizzes, flashcards, and real-world conversation scenarios</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">Ì≥±</div>
+                <h3>Learn Anywhere</h3>
+                <p>Access lessons on any device - mobile, tablet, or desktop</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">ÌæØ</div>
+                <h3>Track Progress</h3>
+                <p>Monitor your improvement with detailed progress tracking and achievements</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">Ì∑∑Ì∑º</div>
+                <h3>Cultural Context</h3>
+                <p>Learn proverbs, idioms, and cultural nuances alongside the language</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="levels">
+        <div class="levels-container">
+            <h2>Learning Levels</h2>
+            <div class="level-cards">
+                <div class="level-card">
+                    <span class="level-badge beginner">Beginner</span>
+                    <h3>Level 1: Foundation</h3>
+                    <ul>
+                        <li>Alphabet and pronunciation</li>
+                        <li>Basic greetings and introductions</li>
+                        <li>Numbers, colors, and family</li>
+                        <li>Simple present tense</li>
+                        <li>Noun classes introduction</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>20 Free Lessons</strong></p>
+                </div>
+                
+                <div class="level-card">
+                    <span class="level-badge intermediate">Intermediate</span>
+                    <h3>Level 2: Building Skills</h3>
+                    <ul>
+                        <li>Past and future tenses</li>
+                        <li>Noun class deep dive</li>
+                        <li>Verb conjugation patterns</li>
+                        <li>Question formation</li>
+                        <li>Daily conversation practice</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Premium Content</strong></p>
+                </div>
+                
+                <div class="level-card">
+                    <span class="level-badge advanced">Advanced</span>
+                    <h3>Level 3: Fluency</h3>
+                    <ul>
+                        <li>Proverbs and idioms</li>
+                        <li>Storytelling and narratives</li>
+                        <li>Formal and business Kinyarwanda</li>
+                        <li>Cultural etiquette</li>
+                        <li>Advanced pronunciation</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Premium Content</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <h2>Choose Your Plan</h2>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="price">$0</div>
+                <ul style="list-style: none; padding: 0;">
+                    <li>‚úì 20 beginner lessons</li>
+                    <li>‚úì Basic audio recordings</li>
+                    <li>‚úì Community forum access</li>
+                    <li>‚úì Progress tracking</li>
+                </ul>
+                <a href="signup.html" class="btn-large btn-outline" style="display: inline-block; margin-top: 1rem;">Get Started</a>
+            </div>
+            
+            <div class="pricing-card featured">
+                <h3>Premium</h3>
+                <div class="price">$5<span>/month</span></div>
+                <ul style="list-style: none; padding: 0;">
+                    <li>‚úì All free features</li>
+                    <li>‚úì 100+ intermediate/advanced lessons</li>
+                    <li>‚úì Downloadable PDFs</li>
+                    <li>‚úì Pronunciation practice</li>
+                    <li>‚úì Certificate of completion</li>
+                    <li>‚úì Priority support</li>
+                </ul>
+                <a href="signup.html" class="btn-large btn-white" style="display: inline-block; margin-top: 1rem;">Start Premium</a>
+            </div>
+            
+            <div class="pricing-card">
+                <h3>Yearly</h3>
+                <div class="price">$40<span>/year</span></div>
+                <ul style="list-style: none; padding: 0;">
+                    <li>‚úì All premium features</li>
+                    <li>‚úì Save 33% annually</li>
+                    <li>‚úì Exclusive content updates</li>
+                    <li>‚úì Early access to new features</li>
+                    <li>‚úì Lifetime certificate access</li>
+                </ul>
+                <a href="signup.html" class="btn-large btn-outline" style="display: inline-block; margin-top: 1rem;">Best Value</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Iga Ikinyarwanda. Preserving and sharing Rwanda's language.</p>
+        <p>Made with ‚ù§Ô∏è in Kigali, Rwanda</p>
+    </footer>
+</body>
+</html>

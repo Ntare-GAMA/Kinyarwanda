@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons - Iga Ikinyarwanda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #00A1DE 0%, #20D077 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        h1 {
+            color: #00A1DE;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        
+        .progress-bar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .progress-bar h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .progress {
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00A1DE, #20D077);
+            width: 15%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s;
+        }
+        
+        .level-section {
+            margin-bottom: 3rem;
+        }
+        
+        .level-header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .beginner {
+            background: #20D077;
+            color: white;
+        }
+        
+        .intermediate {
+            background: #FDB913;
+            color: white;
+        }
+        
+        .advanced {
+            background: #E8368F;
+            color: white;
+        }
+        
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .lesson-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #00A1DE;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .lesson-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-left-color: #ccc;
+        }
+        
+        .lesson-number {
+            font-size: 0.9rem;
+            color: #00A1DE;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .lesson-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #999;
+        }
+        
+        .lesson-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-icon {
+            font-size: 1.2rem;
+        }
+        
+        .premium-badge {
+            background: #FDB913;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .locked-icon {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Ì∑∑Ì∑º Iga Ikinyarwanda</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="lessons.html">Lessons</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Your Learning Path</h1>
+        
+        <div class="progress-bar">
+            <h3>Overall Progress</h3>
+            <div class="progress">
+                <div class="progress-fill">15%</div>
+            </div>
+            <p style="margin-top: 0.5rem; color: #666;">3 of 20 free lessons completed</p>
+        </div>
+
+        <!-- BEGINNER LEVEL -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge beginner">Beginner</span>
+                <span style="font-size: 1.5rem; font-weight: 600;">Level 1: Foundation</span>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="location.href='lesson.html?id=1'">
+                    <div class="lesson-number">Lesson 1</div>
+                    <div class="lesson-title">The Kinyarwanda Alphabet</div>
+                    <div class="lesson-description">Learn the 24 letters of the Kinyarwanda alphabet and their pronunciation</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 15 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚úÖ</span>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card" onclick="location.href='lesson.html?id=2'">
+                    <div class="lesson-number">Lesson 2</div>
+                    <div class="lesson-title">Basic Greetings - Gusuhuza</div>
+                    <div class="lesson-description">Master essential greetings: Muraho, Amakuru, and common responses</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 20 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚úÖ</span>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card" onclick="location.href='lesson.html?id=3'">
+                    <div class="lesson-number">Lesson 3</div>
+                    <div class="lesson-title">Personal Pronouns - Amazina Yihariye</div>
+                    <div class="lesson-description">Learn: Njyewe (I), Wowe (you), We (he/she), Twe (we), Mwe (you pl), Bo (they)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 18 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚úÖ</span>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 4</div>
+                    <div class="lesson-title">Numbers 1-100 - Imibare</div>
+                    <div class="lesson-description">Count from rimwe (1) to ijana (100) with practice exercises</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 25 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 5</div>
+                    <div class="lesson-title">Introducing Yourself</div>
+                    <div class="lesson-description">Nitwa... (My name is...), Ntuye i... (I live in...), Ndi... (I am...)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 20 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 6</div>
+                    <div class="lesson-title">Family Members - Umuryango</div>
+                    <div class="lesson-description">Learn words for father (data), mother (mama), child (umwana), sibling (murumuna/mushiki)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 22 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 7</div>
+                    <div class="lesson-title">Colors - Amabara</div>
+                    <div class="lesson-description">Umukara (black), umweru (white), umutuku (red), ubururu (blue), icyatsi (green)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 15 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 8</div>
+                    <div class="lesson-title">Verb "To Be" - Kuba</div>
+                    <div class="lesson-description">Conjugate: ndi, uri, ni/ari, turi, muri, bari in simple present tense</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 25 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 9</div>
+                    <div class="lesson-title">Noun Class 1 - Abantu (People)</div>
+                    <div class="lesson-description">Singular: umu-, Plural: aba- | umugabo (man), abagabo (men)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 30 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-card">
+                    <div class="lesson-number">Lesson 10</div>
+                    <div class="lesson-title">Common Verbs - Present Tense</div>
+                    <div class="lesson-description">Kugenda (to go), kuja (to come), kurya (to eat), kunywa (to drink)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 28 min</span>
+                        <div class="lesson-status">
+                            <span class="status-icon">‚≠ï</span>
+                            <span>Not Started</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERMEDIATE LEVEL -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge intermediate">Intermediate</span>
+                <span style="font-size: 1.5rem; font-weight: 600;">Level 2: Building Skills</span>
+                <span class="premium-badge" style="margin-left: 1rem;">PREMIUM</span>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 11</div>
+                    <div class="lesson-title">Past Tense - Igihe Cyashize</div>
+                    <div class="lesson-description">Learn to conjugate verbs in the past tense using -ra- prefix</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 35 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 12</div>
+                    <div class="lesson-title">Future Tense - Igihe Kizaza</div>
+                    <div class="lesson-description">Express future actions using -za- and -zoba- patterns</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 35 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 13</div>
+                    <div class="lesson-title">Noun Classes 2-5</div>
+                    <div class="lesson-description">Master iki-/ibi-, in-/in-, uru-/in- noun class patterns</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 40 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 14</div>
+                    <div class="lesson-title">Asking Questions</div>
+                    <div class="lesson-description">Ese?, Ryari? (When?), Hehe? (Where?), Nde? (Who?), Iki? (What?)</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 30 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 15</div>
+                    <div class="lesson-title">Daily Conversations at Market</div>
+                    <div class="lesson-description">Shopping vocabulary and negotiating prices in Kinyarwanda</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 32 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADVANCED LEVEL -->
+        <div class="level-section">
+            <div class="level-header">
+                <span class="level-badge advanced">Advanced</span>
+                <span style="font-size: 1.5rem; font-weight: 600;">Level 3: Fluency</span>
+                <span class="premium-badge" style="margin-left: 1rem;">PREMIUM</span>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 21</div>
+                    <div class="lesson-title">Proverbs - Imigani</div>
+                    <div class="lesson-description">Learn Rwandan wisdom: "Umuntu ni umuntu kubera abandi" and more</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 45 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 22</div>
+                    <div class="lesson-title">Storytelling - Inkuru</div>
+                    <div class="lesson-description">Traditional Rwandan stories and narrative structures</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 50 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+
+                <div class="lesson-card locked">
+                    <div class="lesson-number">Lesson 23</div>
+                    <div class="lesson-title">Formal Speaking & Etiquette</div>
+                    <div class="lesson-description">Professional and ceremonial Kinyarwanda for meetings and events</div>
+                    <div class="lesson-meta">
+                        <span>‚è±Ô∏è 45 min</span>
+                        <span class="locked-icon">Ì¥í</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

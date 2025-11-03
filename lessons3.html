@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1: The Kinyarwanda Alphabet - Kinyarwanda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f1f1f;
+            background: #f8f9fa;
+        }
+        
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0056D2 0%, #00A1DE 50%, #20D077 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #0056D2;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Lesson Layout */
+        .lesson-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            max-width: 1400px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        
+        .course-info {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .course-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #1f1f1f;
+        }
+        
+        .course-progress {
+            margin-bottom: 1rem;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #20D077;
+            border-radius: 4px;
+        }
+        
+        .curriculum {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .curriculum-header {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 700;
+        }
+        
+        .curriculum-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .curriculum-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .curriculum-item.active {
+            background: #e9f7fd;
+            border-left: 4px solid #0056D2;
+            font-weight: 600;
+        }
+        
+        .item-number {
+            width: 28px;
+            height: 28px;
+            background: #e9ecef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .curriculum-item.completed .item-number {
+            background: #20D077;
+            color: white;
+        }
+        
+        .curriculum-item.active .item-number {
+            background: #0056D2;
+            color: white;
+        }
+        
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .item-title {
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .item-duration {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .lesson-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .lesson-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1f1f1f;
+        }
+        
+        .lesson-description {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .lesson-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #1f1f1f;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .section-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .section-content strong {
+            color: #0056D2;
+        }
+        
+        /* Vowel/Letter Cards */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .letter-card {
+            background: #f8f9fa;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .letter-card:hover {
+            transform: translateY(-5px);
+            border-color: #0056D2;
+            background: #e9f7fd;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .letter {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #0056D2;
+            margin-bottom: 1rem;
+        }
+        
+        .pronunciation {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            font-style: italic;
+        }
+        
+        .example {
+            color: #1f1f1f;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+        
+        .audio-btn {
+            background: #20D077;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .audio-btn:hover {
+            background: #1ab866;
+            transform: scale(1.05);
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #FDB913;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .info-box h3 {
+            color: #856404;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .info-box p {
+            color: #856404;
+            margin: 0;
+        }
+        
+        /* Quiz Section */
+        .quiz-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #1f1f1f;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .quiz-option {
+            padding: 1.25rem;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .quiz-option:hover {
+            background: #e9f7fd;
+            border-color: #0056D2;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        /* Practice Section */
+        .practice-section {
+            background: #e9f7fd;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .practice-header {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1f1f1f;
+        }
+        
+        .practice-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .practice-word {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0056D2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .practice-pronunciation {
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Navigation Buttons */
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #1f1f1f;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .btn-primary {
+            background: #0056D2;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #003d99;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,86,210,0.3);
+        }
+        
+        @media (max-width: 1024px) {
+            .lesson-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .curriculum {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .lesson-title {
+                font-size: 2rem;
+            }
+            
+            .letter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Ì∑∑Ì∑º Kinyarwanda</a>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>‚Ä∫</span>
+                <a href="lessons.html">Courses</a>
+                <span>‚Ä∫</span>
+                <span>Lesson 1</span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="lesson-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="course-info">
+                <h3>Course Progress</h3>
+                <div class="course-progress">
+                    <div class="progress-label">
+                        <span>Lesson 1 of 10</span>
+                        <span>10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="curriculum">
+                <div class="curriculum-header">Course Curriculum</div>
+                <div class="curriculum-item active">
+                    <div class="item-number">1</div>
+                    <div class="item-info">
+                        <div class="item-title">The Kinyarwanda Alphabet</div>
+                        <div class="item-duration">15 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">2</div>
+                    <div class="item-info">
+                        <div class="item-title">Basic Greetings</div>
+                        <div class="item-duration">20 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item completed">
+                    <div class="item-number">‚úì</div>
+                    <div class="item-info">
+                        <div class="item-title">Personal Pronouns</div>
+                        <div class="item-duration">18 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">4</div>
+                    <div class="item-info">
+                        <div class="item-title">Numbers 1-100</div>
+                        <div class="item-duration">25 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">5</div>
+                    <div class="item-info">
+                        <div class="item-title">Introducing Yourself</div>
+                        <div class="item-duration">20 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">6</div>
+                    <div class="item-info">
+                        <div class="item-title">Family Members</div>
+                        <div class="item-duration">22 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">7</div>
+                    <div class="item-info">
+                        <div class="item-title">Colors</div>
+                        <div class="item-duration">15 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">8</div>
+                    <div class="item-info">
+                        <div class="item-title">Verb "To Be"</div>
+                        <div class="item-duration">25 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">9</div>
+                    <div class="item-info">
+                        <div class="item-title">Noun Class 1</div>
+                        <div class="item-duration">30 min</div>
+                    </div>
+                </div>
+                <div class="curriculum-item">
+                    <div class="item-number">10</div>
+                    <div class="item-info">
+                        <div class="item-title">Common Verbs</div>
+                        <div class="item-duration">28 min</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="lesson-header">
+                <div class="lesson-meta">
+                    <span>‚è±Ô∏è 15 minutes</span>
+                    <span>Ìø¢ Beginner</span>
+                    <span>‚≠ê 4.9 (2,340 ratings)</span>
+                </div>
+                <h1 class="lesson-title">Lesson 1: The Kinyarwanda Alphabet</h1>
+                <p class="lesson-description">Master the foundation of Kinyarwanda by learning its 24-letter alphabet and pronunciation rules. This essential lesson sets you up for success in all future lessons.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">Ì≥ö Introduction</h2>
+                <div class="section-content">
+                    <p>Welcome to your first lesson in Kinyarwanda! The Kinyarwanda alphabet uses the Latin script with <strong>24 letters</strong>. Unlike English, it does not include the letters <strong>Q</strong> and <strong>X</strong>.</p>
+                    <p>Kinyarwanda is a <strong>tonal language</strong>, which means that the pitch or tone of your voice can change the meaning of words. Don't worry ‚Äì with practice, you'll develop an ear for the tones!</p>
+                </div>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">Ì¥§ The Vowels - Indagi</h2>
+                <div class="section-content">
+                    <p>Kinyarwanda has 5 vowels. Each vowel has a consistent pronunciation, making it easier to learn than English!</p>
+                </div>
+                
+                <div class="letter-grid">
+                    <div class="letter-card" onclick="playSound('a')">
+                        <div class="letter">A a</div>
+                        <div class="pronunciation">Like "a" in "father"</div>
+                        <div class="example">amazi (water)</div>
+                        <button class="audio-btn">Ì¥ä Listen</button>
+                    </div>
+                    
+                    <div class="letter-card" onclick="playSound('e')">
+                        <div class="letter">E e</div>
+                        <div class="pronunciation">Like "e" in "bed"</div>
+                        <div class="example">ese (really?)</div>
+                        <button class="audio-btn">Ì¥ä Listen</button>
+                    </div>
+                    
+                    <div class="letter-card" onclick="playSound('i')">
+                        <div class="letter">I i</div>
+                        <div class="pronunciation">Like "ee" in "see"</div>
+                        <div class="example">iki (what)</div>
+                        <button class="audio-btn">Ì¥ä Listen</button>
+                    </div>
+                    
+                    <div class="letter-card" onclick="playSound('o')">
+                        <div class="letter">O o</div>
+                        <div class="pronunciation">Like "o" in "go"</div>
+                        <div class="example">oko (that)</div>
+                        <button class="audio-btn">Ì¥ä Listen</button>
+                    </div>
+                    
+                    <div class="letter-card" onclick="playSound('u')">
+                        <div class="letter">U u</div>
+                        <div class="pronunciation">Like "oo" in "food"</div>
+                        <div class="example">ubu (now)</div>
+                        <button class="audio-btn">Ì¥ä Listen</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">Ì¥† The Consonants - Injyana</h2>
+                <div class="section-content">
+                    <p>Most consonants in Kinyarwanda are pronounced similarly to English. Here are the key differences you need to know:</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>‚ö†Ô∏è Special Note About "C"</h3>
+                    <p><strong>Important:</strong> The letter <strong>C</strong> in Kinyarwanda is always pronounced like "ch" in English. For example: <strong>icyayi</strong> (tea) is pronounced "i-cha-yi". This is one of the most common pronunciation mistakes for beginners!</p>
+                </div>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">ÌæØ Key Points to Remember</h2>
+                <div class="section-content">
+                    <ul style="list-style-position: inside; padding-left: 1rem;">
+                        <li style="margin-bottom: 0.75rem;">Kinyarwanda uses <strong>24 letters</strong> (no Q or X)</li>
+                        <li style="margin-bottom: 0.75rem;">Vowels are always pronounced <strong>consistently</strong></li>
+                        <li style="margin-bottom: 0.75rem;">The letter <strong>C</strong> always sounds like "ch"</li>
+                        <li style="margin-bottom: 0.75rem;">Kinyarwanda does not tolerate two vowels together ‚Äì one will change or drop</li>
+                        <li style="margin-bottom: 0.75rem;">Example: <strong>umu + ana</strong> becomes <strong>umwana</strong> (child)</li>
+                        <li style="margin-bottom: 0.75rem;">Pay attention to <strong>tone</strong> ‚Äì it matters!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">‚úçÔ∏è Practice Exercise</h2>
+                <div class="practice-section">
+                    <div class="practice-header">Try pronouncing these common Kinyarwanda words:</div>
+                    
+                    <div class="practice-item">
+                        <div class="practice-word">1. Muraho</div>
+                        <div class="practice-pronunciation">Pronunciation: moo-rah-ho</div>
+                        <div>Meaning: Hello</div>
+                    </div>
+                    
+                    <div class="practice-item">
+                        <div class="practice-word">2. Amakuru</div>
+                        <div class="practice-pronunciation">Pronunciation: ah-mah-koo-roo</div>
+                        <div>Meaning: How are you? / News</div>
+                    </div>
+                    
+                    <div class="practice-item">
+                        <div class="practice-word">3. Murakoze</div>
+                        <div class="practice-pronunciation">Pronunciation: moo-rah-ko-zeh</div>
+                        <div>Meaning: Thank you</div>
+                    </div>
+                    
+                    <div class="practice-item">
+                        <div class="practice-word">4. Ikinyarwanda</div>
+                        <div class="practice-pronunciation">Pronunciation: ee-chee-nya-rwan-dah</div>
+                        <div>Meaning: Kinyarwanda language</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-section">
+                <h2 class="section-title">ÔøΩÔøΩ Knowledge Check</h2>
+                <div class="quiz-section">
+                    <div class="quiz-question">
+                        <p class="question-text"><strong>Question 1:</strong> How many letters are in the Kinyarwanda alphabet?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">A) 26 letters</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true)">B) 24 letters</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">C) 22 letters</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">D) 28 letters</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text"><strong>Question 2:</strong> How is the letter "C" pronounced in Kinyarwanda?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">A) Like "k"</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true)">B) Like "ch"</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">C) Like "s"</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">D) Silent</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p class="question-text"><strong>Question 3:</strong> Which letters are NOT in the Kinyarwanda alphabet?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">A) W and Y</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, true)">B) Q and X</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">C) V and Z</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, false)">D) H and J</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-navigation">
+                <a href="lessons.html" class="btn btn-secondary">‚Üê Back to Courses</a>
+                <button class="btn btn-primary" onclick="completeLesson()">Mark Complete & Continue ‚Üí</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function playSound(vowel) {
+            alert(`Ì¥ä Audio for "${vowel}" would play here. In the full version, this will have native speaker recordings.`);
+        }
+
+        function checkAnswer(element, isCorrect) {
+            const options = element.parentElement.children;
+            for (let option of options) {
+                option.style.pointerEvents = 'none';
+            }
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                element.innerHTML += ' ‚úì Correct!';
+            } else {
+                element.classList.add('incorrect');
+                element.innerHTML += ' ‚úó Try again';
+            }
+        }
+
+        function completeLesson() {
+            if (confirm('Mark this lesson as complete and move to the next lesson?')) {
+                alert('Ìæâ Congratulations! You\'ve completed Lesson 1!\n\nYou\'ve earned:\n‚Ä¢ 50 XP points\n‚Ä¢ Alphabet Master badge\n\nReady for Lesson 2: Basic Greetings?');
+                // In production, this would update the database and redirect
+                window.location.href = 'lessons.html';
+            }
+        }
+
+        // Curriculum navigation
+        document.querySelectorAll('.curriculum-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (!this.classList.contains('active')) {
+                    alert('Navigation to other lessons would work here in the full version.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
